@@ -1,106 +1,88 @@
-# Task Manager - Гид разработчика
+ Current Task
+Project Structure & Routing Setup
 
-## 🎯 Текущая задача
-**Настройка структуры проекта и роутинга**
-
----
-
-## ✅ Сделано сегодня (2026-01-01)
-
-### Frontend
-- ✅ Создана структура роутов в `App.jsx`
-  - Публичные роуты: `/login`, `/signUp`
-  - Защищенные роуты для админа: `/admin/dashboard`, `/admin/tasks`, `/admin/create-task`, `/admin/users`
-  - Защищенные роуты для пользователя: `/user/dashboard`, `/user/tasks`, `/user/task-details/:id`
-
-- ✅ Создан компонент `PrivateRoute.jsx` (пока без логики авторизации)
-  - Принимает параметр `allowedRoles`
-  - Временно просто отображает вложенные роуты через `<Outlet/>`
-
-- ✅ Исправлены ошибки линтера
-  - Убран некорректный компонент с кириллицей `<Не найдено />`
-  - Добавлено временное использование `allowedRoles` через `console.log`
-
-### Структура страниц
-- Созданы заглушки компонентов (пока просто с текстом):
-  - Auth: `Login`, `SignUp`
-  - Admin: `Dashboard`, `ManagerTasks`, `CreateTask`, `ManagerUsers`
-  - User: `UserDashboard`, `MyTasks`, `ViewTaskDetails`
-
----
-
-## 🐛 Известные проблемы и TODO
-
-### Критично (нужно сделать в первую очередь)
-- [ ] **Настроить авторизацию**
-  - Создать `AuthContext` для хранения состояния пользователя
-  - Реализовать логику проверки в `PrivateRoute`
-  - Добавить redirect на `/login` для неавторизованных
-
-- [ ] **Backend API**
-  - Настроить MongoDB подключение
-  - Создать модель User
-  - API для регистрации (`POST /api/auth/signup`)
-  - API для логина (`POST /api/auth/login`)
-  - Middleware для проверки JWT токенов
-
-### Средний приоритет
-- [ ] Реализовать форму логина (`Login.jsx`)
-- [ ] Реализовать форму регистрации (`SignUp.jsx`)
-- [ ] Добавить страницу 404 для несуществующих роутов
-- [ ] Настроить защиту роутов по ролям (admin/user)
-
-### Низкий приоритет
-- [ ] Добавить стили и UI библиотеку (например, Tailwind CSS)
-- [ ] Настроить переменные окружения (.env)
+ Done Today (2026-01-01)
+Frontend
+ Route structure implemented in App.jsx
+Public routes: /login, /signUp
+Admin-protected routes: /admin/dashboard, /admin/tasks, /admin/create-task, /admin/users
+User-protected routes: /user/dashboard, /user/tasks, /user/task-details/:id
+ PrivateRoute.jsx component created (auth logic not yet implemented)
+Accepts allowedRoles prop
+Currently just renders nested routes via <Outlet />
+Added temporary console.log for debugging role handling
+ Linting issues resolved
+Removed invalid Cyrillic component <Не найдено />
+Ensured proper prop usage
+Page Structure
+Created placeholder components (text-only for now):
+Auth: Login, SignUp
+Admin: Dashboard, ManagerTasks, CreateTask, ManagerUsers
+User: UserDashboard, MyTasks, ViewTaskDetails
 
 
-## 🔧 Технический стек
+ Known Issues & TODO
+ 
+Critical (Do First)
+Implement authentication system
+Create AuthContext to manage user state
+Add real auth logic to PrivateRoute
+Redirect unauthenticated users to /login
 
-### Frontend
-- React 18
-- React Router v6
-- Vite (dev server)
+Build Backend API
 
-### Backend (планируется)
-- Node.js + Express
-- MongoDB + Mongoose
-- JWT для авторизации
-- bcrypt для хеширования паролей
+Set up MongoDB connection
+Create User model
+Implement registration (POST /api/auth/signup)
+Implement login (POST /api/auth/login)
+Add JWT verification middleware
 
----
 
-## 📝 План на следующий раз
+Medium Priority
 
-1. **Создать AuthContext**
-   - Хранить: `user`, `isAuthenticated`, `login()`, `logout()`
-   - Сохранять токен в localStorage
+Build login form (Login.jsx)
+Build sign-up form (SignUp.jsx)
+Add 404 page for unmatched routes
+Enforce role-based access (admin vs user)
 
-2. **Настроить PrivateRoute с реальной проверкой**
-   - Проверять `isAuthenticated`
-   - Проверять роль пользователя
-   - Redirect на `/login` если не авторизован
 
-3. **Backend: API для авторизации**
-   - Настроить Express сервер
-   - Подключить MongoDB
-   - Создать модели User и Task
-   - Реализовать регистрацию и логин
+Tech Stack
 
----
+Frontend
+React 18
+React Router v6
+Vite (dev server)
+Backend (Planned)
+Node.js + Express
+MongoDB + Mongoose
+JWT for authentication
+bcrypt for password hashing
 
-## 💡 Важные заметки
+ Next Steps Plan
+ 
+Create AuthContext
+State: user, isAuthenticated
+Methods: login(), logout()
+Persist token in localStorage
+Upgrade PrivateRoute with real checks
+Verify authentication status
+Validate user role against allowedRoles
+Redirect to /login if unauthorized
+Build Auth API (Backend)
+Initialize Express server
+Connect to MongoDB
+Define User and Task models
+Implement /signup and /login endpoints
 
-- Проект для одиночной разработки
-- Роли пользователей: `admin`, `user`
-- Admin может управлять задачами и пользователями
-- User может только просматривать свои задачи
+Key Notes
 
----
+Solo development project
+User roles: admin, user
+Admin: full access (manage tasks + users)
+User: view-only access to own tasks
 
-## 🗂️ Структура проекта
-
-```
+🗂️ Project Structure
+123456789101112131415161718192021
 TM/
 ├── frontend/
 │   ├── src/
@@ -122,9 +104,6 @@ TM/
 │   │   └── App.jsx
 │   └── package.json
 └── backend/ (будет создан позже)
-```
 
----
-
-**Последнее обновление:** 2026-01-01
-**Статус проекта:** 🟡 В разработке (5% готовности)
+Last Updated: 2026-01-01
+Project Status: 🟡 In Development (5% complete)
