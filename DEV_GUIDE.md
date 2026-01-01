@@ -81,29 +81,6 @@ User roles: admin, user
 Admin: full access (manage tasks + users)
 User: view-only access to own tasks
 
-🗂️ Project Structure
-123456789101112131415161718192021
-TM/
-├── frontend/
-│   ├── src/
-│   │   ├── pages/
-│   │   │   ├── Auth/
-│   │   │   │   ├── Login.jsx
-│   │   │   │   └── SignUp.jsx
-│   │   │   ├── Admin/
-│   │   │   │   ├── Dashboard.jsx
-│   │   │   │   ├── ManagerTasks.jsx
-│   │   │   │   ├── CreateTask.jsx
-│   │   │   │   └── ManagerUsers.jsx
-│   │   │   └── User/
-│   │   │       ├── UserDashboard.jsx
-│   │   │       ├── MyTasks.jsx
-│   │   │       └── ViewTaskDetails.jsx
-│   │   ├── routes/
-│   │   │   └── PrivateRoute.jsx
-│   │   └── App.jsx
-│   └── package.json
-└── backend/ (будет создан позже)
 
 Last Updated: 2026-01-01
 Project Status: 🟡 In Development (5% complete)
